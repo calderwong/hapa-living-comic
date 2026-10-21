@@ -230,6 +230,11 @@ SwiftUI/native comic viewer/editor prototype for Hapa narrative panels, runtime 
 - When this node produces artifacts for another node, record enough provenance for the receiving node or wiki page to recover the source path, command, prompt, or API request.
 - Keep `README.md`, `LICENSE`, `NOTICE.md` where applicable, and repo-local screenshots current as the node evolves.
 
+## Documentation
+
+Use the [documentation index](docs/INDEX.md) for this checkout's operating
+and verification references.
+
 <!-- HAPA_NODE_ATLAS_DEMO:START -->
 ## See It In Action
 
