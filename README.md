@@ -225,3 +225,10 @@ SwiftUI/native comic viewer/editor prototype for Hapa narrative panels, runtime 
 - Prefer loopback/local operation first; expose network services only with explicit auth and operator intent.
 - When this node produces artifacts for another node, record enough provenance for the receiving node or wiki page to recover the source path, command, prompt, or API request.
 - Keep `README.md`, `LICENSE`, `NOTICE.md` where applicable, and repo-local screenshots current as the node evolves.
+
+## Documentation
+
+Start with the [documentation index](docs/INDEX.md) for this checkout's interface,
+agent and verification references. Document presence and historical test notes
+are distinct from current runtime readiness or acceptance. The index is source
+navigation; application behavior and docs-serving permissions are unchanged.
