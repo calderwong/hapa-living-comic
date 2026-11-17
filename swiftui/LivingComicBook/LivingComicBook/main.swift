@@ -369,7 +369,7 @@ struct ContentView: View {
                     Text("Requires the local Zonos service and a permitted saved reference in backend settings.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                Link("Live Haru4B Avatar conversation ↗", destination: URL(string: ProcessInfo.processInfo.environment["HAPA_AVATAR_BUILDER_URL"] ?? "http://127.0.0.1:8807/")!)
+                Link("Live Haru4B Avatar conversation ↗", destination: URL(string: ProcessInfo.processInfo.environment["HAPA_AVATAR_BUILDER_URL"] ?? "http://127.0.0.1:8807/voice.html")!)
                 Button(vm.isGenerating ? "Generating..." : (vm.panelCount == 1 ? "Generate Preview Panel" : "Generate Issue")) { vm.generate() }.keyboardShortcut("g")
                 Button("Docs / README") { showingDocs = true }
                     .keyboardShortcut("?", modifiers: [.command])
