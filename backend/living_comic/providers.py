@@ -15,6 +15,7 @@ from living_comic.pipeline import (
     MockTTS,
 )
 from living_comic.storage import ProjectStore
+from living_comic.adapters.zonos3 import Zonos3TTS
 
 
 def build_pipeline(
@@ -34,6 +35,7 @@ def build_pipeline(
       mock      -> text placeholder
       mac-say   -> macOS local say command
       command   -> local voice-clone command template via LIVING_COMIC_TTS_CMD
+      zonos3-mini -> shared local service and a permitted reference
     """
 
     provider = (provider or os.environ.get("LIVING_COMIC_PROVIDER") or "mock").strip().lower()
@@ -53,6 +55,8 @@ def build_pipeline(
         tts = MacSayTTS()
     elif tts_provider in {"command", "voice-clone", "voiceclone"}:
         tts = LocalCommandVoiceCloneTTS()
+    elif tts_provider == "zonos3-mini":
+        tts = Zonos3TTS()
     elif tts_provider == "mock":
         tts = MockTTS()
     else:

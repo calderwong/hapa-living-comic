@@ -17,7 +17,7 @@ def main() -> None:
     parser.add_argument("--hermes", action="store_true")
     parser.add_argument("--profile", default="default")
     parser.add_argument("--provider", default=None, help="mock or hapa-ltx; defaults to LIVING_COMIC_PROVIDER")
-    parser.add_argument("--tts-provider", default=None, help="mock, mac-say, or command; defaults to LIVING_COMIC_TTS_PROVIDER")
+    parser.add_argument("--tts-provider", default=None, help="mock, mac-say, command, or zonos3-mini; defaults to LIVING_COMIC_TTS_PROVIDER")
     args = parser.parse_args()
     pipeline = build_pipeline(
         ProjectStore(Path(args.data)),

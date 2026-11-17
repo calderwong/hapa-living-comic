@@ -15,6 +15,19 @@ This repo is an active Hapa prototype node app. It has a Python backend feature 
 | Serve generated media assets | `GET /assets/...` | file paths under runtime | SwiftUI `AsyncImage` / `VideoPlayer` | runtime assets dir | loopback only | `test_asset_viewer.py` | verified prototype |
 | README / Markdown docs viewer | `GET /api/docs`, `GET /api/docs/{doc_id}` from whitelist | curl/manual | `Docs / README` button opens native Markdown renderer with source/provenance and missing-doc status | `README.md`, `AGENTS.md`, `docs/FEATURE_PARITY.md` | loopback only | docs endpoint tests and `swift build` | verified prototype |
 
+## Additional voice options — November 2026
+
+Zonos3 Mini is available through `POST /api/generate` (`tts_provider`), CLI
+`--tts-provider`, and the SwiftUI Narration picker. A private backend reference,
+permission record and running local service are required. Unit tests cover
+native request/provenance and rejection of missing, revoked or changed inputs;
+the native build is checked. No live comic-generation or listening acceptance
+is implied. The existing global defaults are unchanged.
+
+Haru4B is discovered in `/capabilities` and linked from the native sidebar to
+its owning Avatar Builder conversation surface; there is no comic microphone
+transport, Haru narration provider, or live animated mouth integration.
+
 ## UI documentation reader standard
 
 The SwiftUI shell now exposes `Docs / README` in the primary sidebar. It opens a docs sheet that:

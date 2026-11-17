@@ -232,3 +232,41 @@ Start with the [documentation index](docs/INDEX.md) for this checkout's interfac
 agent and verification references. Document presence and historical test notes
 are distinct from current runtime readiness or acceptance. The index is source
 navigation; application behavior and docs-serving permissions are unchanged.
+
+## Additional local voice options
+
+Select **Zonos3 Mini · saved reference** in the native Narration picker,
+use `--tts-provider zonos3-mini` in the CLI, or pass
+`"tts_provider":"zonos3-mini"` to `/api/generate`. This adapter calls the shared
+local Zyphra v2 service, produces a bounded completed WAV, and records synthetic
+status, model, reference/audio digests and permission source in issue metadata.
+It never downloads a checkpoint or changes the existing default voice.
+
+Set `LIVING_COMIC_ZONOS3_CONFIG` to a private server-side JSON file (default
+`runtime/private/zonos3.json`), with this shape. Use a reference whose owner
+has granted this use; refresh the permission status when that grant changes.
+This is an operator-provided record, not an automatic Avatar CMS grant.
+
+```json
+{
+  "url": "http://127.0.0.1:1919",
+  "tokenFile": "/path/to/private/service-token",
+  "reference": "/path/to/permitted/reference.wav",
+  "referenceSha256": "the exact SHA-256 digest",
+  "permission": {"status": "granted", "source": "owner permission record"},
+  "language": "en_us"
+}
+```
+
+Keep this file and credentials out of Git. References are read in place with a
+15 MiB bound; each output is capped at 31 seconds / 3 MiB. Permission and digest
+are rechecked for every panel, with no fallback on failure. The existing issue
+storage policy still controls retained output placement; the adapter does not
+admit an unbounded batch or create a recording mirror.
+
+**Haru4B** is a full-duplex conversation model, not a scripted narrator. The
+native sidebar links to Avatar Builder's saved-voice attachment and microphone
+conversation surface (`HAPA_AVATAR_BUILDER_URL` overrides the local URL).
+Living Comic does not itself stream microphone audio or animate Haru speech.
+Upstream ownership: [Zyphra](https://github.com/Zyphra/ZONOS3-Mini) and
+[Higurashi](https://github.com/higurashi-ai/Haru).
