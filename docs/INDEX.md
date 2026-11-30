@@ -1,14 +1,16 @@
-# Hapa Living Comic documentation
+# Hapa Living Comic Book documentation index
 
-This index describes this checkout, not a fresh runtime audit or a newer
-promoted copy. Preserve its declared prototype/scaffold boundaries.
+Status: prototype; preserve the README's narrower capability-specific labels.
 
-- [Overview, setup and operation](../README.md)
+- [Overview, operation and current caveats](../README.md)
 - [Agent rules](../AGENTS.md)
-- [Feature parity](FEATURE_PARITY.md)
-- [Connectivity](HAPA_CONNECTIVITY.md)
-- [Original implementation plan](plans/2026-05-21-living-comic-prototype.md)
+- [Feature parity and declared gaps](FEATURE_PARITY.md)
+- [Interface contract](INTERFACES.md)
+- [Hapa connectivity](HAPA_CONNECTIVITY.md)
+- [Dated prototype implementation plan](plans/2026-05-21-living-comic-prototype.md)
 
-Mock generation and real Hapa LTX generation are separate paths. The plan is
-historical intent; the parity matrix bounds implemented behavior. This source
-index does not extend the backend Markdown whitelist or authorize generation.
+This remains a local-first narrative/media prototype with partial parity. Mock
+pipeline checks do not establish real Hapa LTX generation or model quality.
+This index is source navigation: the backend's existing Markdown allowlist is
+unchanged, so index presence does not imply a newly served docs API surface.
+Keep generated issues, runtime media, credentials and logs outside Git.

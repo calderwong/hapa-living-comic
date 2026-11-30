@@ -1,5 +1,15 @@
 # Hapa Living Comic Book
 
+<!-- HAPA_ECOSYSTEM_CONTEXT_START -->
+## Hapa ecosystem context
+
+Unless this repository explicitly declares a narrower, evidence-backed maturity for a particular capability, treat its Hapa-facing work as **First Pass / Prototype Stage**. Interfaces and workflows may change. There is no general promise of stability, compatibility, uptime, production support, or fitness for a particular use. A label such as **Core** describes current ecosystem importance, not production readiness; a declared release, verified state, MVP, scaffold, or archive status applies only to the named surface and supporting evidence.
+
+Use Hapa as an artist kit. Apps and nodes are work surfaces or specialized paints; Cards and Decks are reusable swatches, recipes, constraints, and remembered techniques; agents are paintbrushes that apply and combine them; Hapa protocols keep the canvas attributable, bounded, and reversible. Start from the closest existing app, Card, agent pattern, or protocol as a **jump-off point**, adapt that pre-existing wisdom to the new problem, verify the result, and preserve source ownership, custody, licenses, attribution, and lineage.
+
+Calder welcomes **for-profit and nonprofit teams and organizations** to suggest a clearly attributed ecosystem presence, service integration, public-interest pilot, connector, Card/Deck, agent route, or future decentralized-commerce experiment. This is an open invitation to explore, not a promise of partnership, acceptance, compatibility, decentralization, funding, commerce capability, or commercial outcome. Canonical guidance: `$HAPA_FRONT_DOOR_ROOT/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md` ([public copy](https://github.com/calderwong/hapa/blob/main/docs/ECOSYSTEM_STAGE_AND_PARTICIPATION.md)).
+<!-- HAPA_ECOSYSTEM_CONTEXT_END -->
+
 Local-first prototype for a beautiful Living Comic Book desktop app.
 
 The prototype supports an end-to-end mock mode plus a real local-node mode for the Hapa LTX Node.
@@ -172,20 +182,6 @@ PYTHONPATH=backend python3 -m unittest discover -s tests
 
 ## Hapa ecosystem context
 
-<p>
-  <img src="docs/assets/hapa-ecosystem-context/overview.jpg" alt="Hapa ecosystem context visual showing modular nodes, human and AI-agent interfaces, Hapa Cards, avatar-agents, Second Brain, and wiki enrichment loop" width="100%">
-</p>
-
-### Shared ecosystem pattern
-
-Hapa is built as a constellation of modular nodes. Each node owns a focused capability, but participates in a shared protocol for provenance, handoff, cards, memory, and operations.
-
-Every node is designed for both human operators and AI agents. The target contract is three surfaces: a UI for direct human review/control, an API for node-to-node and agent calls, and a CLI for scripted runs, audits, and handoffs. Individual repos may be at different maturity levels, but the public contract is that humans and agents can inspect, operate, and verify the node.
-
-Hapa nodes power AI agents and avatar-agents that build new nodes and enhance existing ones. As work moves through the ecosystem, it is mined for utility, wisdom, and repeatable logic, then distilled into Hapa Cards: portable packets of skills, context, memories, and operational patterns.
-
-Humans and AIs use Hapa Cards to discuss, ideate, prototype, and deploy increasingly complex workflows through a playable, card-collecting mechanic. Collaboration history, skills, work artifacts, and canonical decisions are stored in [hapa-second-brain](https://github.com/calderwong/hapa-second-brain), enriched into [Hapa Worldbuilding Wiki](https://github.com/calderwong/hapa-worldbuilding-wiki) entries, and converted back into cards. Avatar-agents can also be combined or specialized into purpose-built identities with their own storage, lore, canon, card decks, skills, and protocols.
-
 ### Purpose
 
 SwiftUI/native comic viewer/editor prototype for Hapa narrative panels, runtime comic surfaces, and media-backed story presentation.
@@ -232,8 +228,54 @@ SwiftUI/native comic viewer/editor prototype for Hapa narrative panels, runtime 
 
 ## Documentation
 
-Use the [documentation index](docs/INDEX.md) for this checkout's operating
-and verification references.
+Start with the [documentation index](docs/INDEX.md) for this checkout's interface,
+agent and verification references. Document presence and historical test notes
+are distinct from current runtime readiness or acceptance. The index is source
+navigation; application behavior and docs-serving permissions are unchanged.
+
+## Additional local voice options
+
+Select **Zonos3 Mini · saved reference** in the native Narration picker,
+use `--tts-provider zonos3-mini` in the CLI, or pass
+`"tts_provider":"zonos3-mini"` to `/api/generate`. This adapter calls the shared
+local Zyphra v2 service, produces a bounded completed WAV, and records synthetic
+status, model, reference/audio digests and permission source in issue metadata.
+It never downloads a checkpoint or changes the existing default voice.
+
+Set `LIVING_COMIC_ZONOS3_CONFIG` to a private server-side JSON file (default
+`runtime/private/zonos3.json`), with this shape. Use a reference whose owner
+has granted this use; refresh the permission status when that grant changes.
+This is an operator-provided record, not an automatic Avatar CMS grant.
+
+```json
+{
+  "url": "http://127.0.0.1:1919",
+  "tokenFile": "/path/to/private/service-token",
+  "reference": "/path/to/permitted/reference.wav",
+  "referenceSha256": "the exact SHA-256 digest",
+  "permission": {"status": "granted", "source": "owner permission record"},
+  "language": "en_us"
+}
+```
+
+Keep this file and credentials out of Git. References are read in place with a
+15 MiB bound; each output is capped at 31 seconds / 3 MiB. Permission and digest
+are rechecked for every panel, with no fallback on failure. The existing issue
+storage policy still controls retained output placement; the adapter does not
+admit an unbounded batch or create a recording mirror.
+
+**Haru4B** is a full-duplex conversation model, not a scripted narrator. The
+native sidebar links to Avatar Builder's saved-voice attachment and microphone
+conversation surface (`HAPA_AVATAR_BUILDER_URL` overrides the local URL).
+Living Comic does not itself stream microphone audio or animate Haru speech.
+Upstream ownership: [Zyphra](https://github.com/Zyphra/ZONOS3-Mini) and
+[Higurashi](https://github.com/higurashi-ai/Haru).
+
+## Hapa ecosystem diagram
+
+<p>
+  <img src="docs/assets/hapa-ecosystem-context/overview.jpg" alt="Hapa ecosystem context visual showing modular nodes, human and AI-agent interfaces, Hapa Cards, avatar-agents, Second Brain, and wiki enrichment loop" width="100%">
+</p>
 
 <!-- HAPA_NODE_ATLAS_DEMO:START -->
 ## See It In Action

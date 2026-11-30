@@ -57,6 +57,8 @@ def create_app(data_root: Optional[Path] = None) -> FastAPI:
         return {
             "service": "living-comic-book",
             "status": "prototype",
+            "tts_providers": ["mock", "mac-say", "command", "zonos3-mini"],
+            "additional_voice_options": [{"id": "haru4b", "tts": False, "full_duplex": True, "owner": "hapa-avatar-builder", "ui": "http://127.0.0.1:8807/voice.html"}],
             "surfaces": {
                 "api": ["GET /health", "GET /capabilities", "GET /api/issues", "GET /api/issues/{issue_id}", "POST /api/generate", "GET /api/docs", "GET /api/docs/{doc_id}"],
                 "cli": ["python3 -m living_comic.cli <idea>", "scripts/generate_mock_issue.sh <idea>", "scripts/run_backend.sh", "scripts/launch_desktop.sh"],

@@ -29,6 +29,7 @@ final class ComicViewModel: ObservableObject {
     @Published var isGenerating = false
     @Published var status = "Ready"
     @Published var panelCount = 1
+    @Published var ttsProvider = ""
     let base = URL(string: ProcessInfo.processInfo.environment["LIVING_COMIC_BACKEND_URL"] ?? "http://127.0.0.1:8776")!
     let session: URLSession = {
         let config = URLSessionConfiguration.default
@@ -53,7 +54,9 @@ final class ComicViewModel: ObservableObject {
                 var req = URLRequest(url: base.appendingPathComponent("/api/generate"))
                 req.httpMethod = "POST"
                 req.addValue("application/json", forHTTPHeaderField: "Content-Type")
-                req.httpBody = try JSONSerialization.data(withJSONObject: ["idea": idea, "panel_count": panelCount, "style": "dark cinematic comic book, polished gutters, speech bubbles"])
+                var payload: [String: Any] = ["idea": idea, "panel_count": panelCount, "style": "dark cinematic comic book, polished gutters, speech bubbles"]
+                if !ttsProvider.isEmpty { payload["tts_provider"] = ttsProvider }
+                req.httpBody = try JSONSerialization.data(withJSONObject: payload)
                 let (data, response) = try await session.data(for: req)
                 guard let http = response as? HTTPURLResponse else {
                     throw NSError(domain: "LivingComic", code: -1, userInfo: [NSLocalizedDescriptionKey: "No HTTP response from backend"])
@@ -355,6 +358,18 @@ struct ContentView: View {
                 Text("Tip: real Hapa-LTX panels are slow. Start with 1 panel, then raise this for longer runs.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                Picker("Narration", selection: $vm.ttsProvider) {
+                    Text("Use service default").tag("")
+                    Text("macOS voice").tag("mac-say")
+                    Text("Configured voice command").tag("command")
+                    Text("Zonos3 Mini · saved reference").tag("zonos3-mini")
+                    Text("Mock · no speech").tag("mock")
+                }.disabled(vm.isGenerating)
+                if vm.ttsProvider == "zonos3-mini" {
+                    Text("Requires the local Zonos service and a permitted saved reference in backend settings.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Link("Live Haru4B Avatar conversation ↗", destination: URL(string: ProcessInfo.processInfo.environment["HAPA_AVATAR_BUILDER_URL"] ?? "http://127.0.0.1:8807/voice.html")!)
                 Button(vm.isGenerating ? "Generating..." : (vm.panelCount == 1 ? "Generate Preview Panel" : "Generate Issue")) { vm.generate() }.keyboardShortcut("g")
                 Button("Docs / README") { showingDocs = true }
                     .keyboardShortcut("?", modifiers: [.command])
