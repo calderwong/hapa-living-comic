@@ -270,3 +270,19 @@ conversation surface (`HAPA_AVATAR_BUILDER_URL` overrides the local URL).
 Living Comic does not itself stream microphone audio or animate Haru speech.
 Upstream ownership: [Zyphra](https://github.com/Zyphra/ZONOS3-Mini) and
 [Higurashi](https://github.com/higurashi-ai/Haru).
+
+## Hapa ecosystem diagram
+
+<p>
+  <img src="docs/assets/hapa-ecosystem-context/overview.jpg" alt="Hapa ecosystem context visual showing modular nodes, human and AI-agent interfaces, Hapa Cards, avatar-agents, Second Brain, and wiki enrichment loop" width="100%">
+</p>
+
+<!-- HAPA_NODE_ATLAS_DEMO:START -->
+## See It In Action
+
+<a href="https://calderwong.github.io/hapa-node-atlas/">
+  <img src="https://calderwong.github.io/hapa-node-atlas/assets/atalas-hero-loop-poster.jpg" alt="Hapa Node Atlas live demo" width="360">
+</a>
+
+[Open the Hapa Node Atlas demo](https://calderwong.github.io/hapa-node-atlas/)
+<!-- HAPA_NODE_ATLAS_DEMO:END -->
